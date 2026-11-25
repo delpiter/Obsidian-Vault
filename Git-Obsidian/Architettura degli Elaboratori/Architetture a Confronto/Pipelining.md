@@ -47,5 +47,6 @@ Nel caso che ci sia un ***salto condizionale*** (`if` o `while`) quale istruzion
 >>Solitamente si aumentano i chip della fase di esecuzione ([[../Algebra di Bool e Logica Digitale/Arithmetic Logic Unit|ALU]])
 
 ![[attachements/Superscalar Architecture.png]]
+
 Questa soluzione porta ad un aumento delle prestazioni ***se il tempo di esecuzione*** delle unità funzionali dello stadio $S4$ è ***superiore al tempo di esecuzione degli altri stadi***
 - In questo caso la maggior velocità dei rimanenti stadi ***sarebbe compensata dal parallelismo***
