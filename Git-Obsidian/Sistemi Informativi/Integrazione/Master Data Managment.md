@@ -151,12 +151,12 @@ Il dato aggiornato deve essere reso disponibile in modo sincrono alle sorgenti
 I `MD` sono utilizzati sia nella normale operatività delle applicazioni operazionali sia per **armonizzare il comportamento** tra più applicazioni (regole di business e di qualità applicate in modo uniforme).
 
 > [!summary] Confronto
-> 
-> |Architettura|Ruolo dell'hub|Proprietà|Sincronizzazione|Invasività|
-> |---|---|---|---|---|
-> |Consolidamento|Raccolta e sintesi|Sorgenti|Asincrona, unidirezionale|Bassa|
-> |Registro|Indice di corrispondenze|Sorgenti|Dati letti a richiesta|Minima|
-> |Coesistenza|Convergenza bidirezionale|Sorgenti|Asincrona, bidirezionale|Media|
-> |Transazionale|Fonte unica operativa|Hub|Sincrona|Alta|
+
+| Architettura   | Ruolo dell'hub            | Proprietà | Sincronizzazione          | Invasività |
+| -------------- | ------------------------- | --------- | ------------------------- | ---------- |
+| Consolidamento | Raccolta e sintesi        | Sorgenti  | Asincrona, unidirezionale | Bassa      |
+| Registro       | Indice di corrispondenze  | Sorgenti  | Dati letti a richiesta    | Minima     |
+| Coesistenza    | Convergenza bidirezionale | Sorgenti  | Asincrona, bidirezionale  | Media      |
+| Transazionale  | Fonte unica operativa     | Hub       | Sincrona                  | Alta       |
 
 Le ultime due modalità (_coesistenza_ e _transazionale_) sono quelle più usate nella realtà, perché portano i benefici della qualità del dato anche nei processi operativi. Spesso si **parte da consolidamento o registro** per evolvere gradualmente verso modelli più integrati.
