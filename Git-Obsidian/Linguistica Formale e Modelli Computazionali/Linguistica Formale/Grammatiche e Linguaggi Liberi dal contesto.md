@@ -815,5 +815,8 @@ Inoltre $L_{2}=\{ 0^{i}1^{n}2^{n}: n\geq , i\geq 1 \}$ è `CLF` con grammatica
 $$\begin{align}& S\to AB \\& A\to 0A \mid 0 \\& B\to 1B2 \mid 12\end{align}$$
 Invece $L_{1} \cap L_{2}=\{ 0^{n}1^{n}2^{n}:n\geq 1\}$ non è `CFL`.
 
-#todo non può essere fatto l'esecuzione parallela in quanto mettendo in parallelo due PDA io ottengo comunque una pila sola, che non può essere gestita da due esecuizoni parallele.
+###### Esecuzione Parallela
+> [!hint] Info
+> L'***esecuzione parallela non è possibile***, perché la composizione parallela di due PDA dà origine a un solo automa con un'unica pila.
 
+Poiché la *pila* è una risorsa condivisa e il suo contenuto determina le transizioni successive, due esecuzioni concorrenti ne modificherebbero lo stato in modo non coordinato, rendendo il comportamento non ben definito.

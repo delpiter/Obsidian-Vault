@@ -100,7 +100,7 @@ La probabilità $P_{G}(T)$ di un albero sintattico $T$ è la probabilità di una
 > Le ambiguità nelle `PCFG` sono definite  come per le [[../Linguistica Formale/Grammatiche e Linguaggi Liberi dal contesto#Ambiguità in grammatiche e linguaggi|CFG]].
 
 In una `PCFG` si potrebbero avere delle stringhe $w\in\Sigma^{*}$ tali che $w$ ha diverse ***derivazioni canoniche*** **destre** o **sinistre**.
-- Questo implica la presenza di diversi *alberi sintattici*.-------ilkukjukjyjky 
+- Questo implica la presenza di diversi *alberi sintattici.
 
 > [!cite] Probabilità
 > La probabilità di generare $w\in \Sigma^{*}$ è la ***somma delle probabilità***:
@@ -116,7 +116,7 @@ Dove $Tree_{G}(w)$ è l'insieme degli alberi sintattici $T$ della `PCFG` $G$ che
 
 Assumiamo che la somma da come risultato $0$ se $w$ ***non ha alberi sintattici che la genenerano*** ($Tree_{G}(w)=\emptyset$).
 
-###### Esempio
+###### Esempio Ambiguità
 > Con $w=\text{I can fish}$ con la seguente *grammatica probabilistica*:
 
 $$

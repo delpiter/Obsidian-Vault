@@ -101,7 +101,7 @@ $$
 ## Gerarchia delle grammatiche di Chomsky
 ---
 > Chomsky ha definito una gerarchia di 4 grammatiche con restrizioni sempre più stringenti.
-###### \* Produzioni Epsilon
+###### Produzioni Epsilon
 > [!eccezione] 
 > Viene permessa una possibile produzione $S\to \epsilon$ per il simbolo iniziale $S$ a patto che non ci sia una produzione $\alpha\to\beta$ con $S$ che appare in $\beta$  
 
