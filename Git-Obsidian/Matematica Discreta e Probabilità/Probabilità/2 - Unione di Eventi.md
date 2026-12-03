@@ -102,6 +102,8 @@ $\mathcal{P}(R_{2})=\mathcal{P}(R_{2}\cap R_{1})+\mathcal{P}(R_{2}\cap B_{1})$
 >>[!note] Formula
 >>$$\mathcal{P}(B|A)=\displaystyle{\frac{\mathcal{P}(A|B)\cdot\mathcal{P}(B)}{\mathcal{P}(A)}}$$
 
+$$\mathcal{P}(Hypoth|Observ)=\displaystyle{\frac{\mathcal{P}(Observ|Hypoth)\cdot\mathcal{P}(Hypoth)}{\mathcal{P}(Observ)}}$$
+
 ##### Dimostrazione
 >$\mathcal{P}(A\cap B)=\mathcal{P}(B|A)\cdot\mathcal{P}(A)=\mathcal{P}(A|B)\cdot\mathcal{P}(B)$
 

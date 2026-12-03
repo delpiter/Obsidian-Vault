@@ -44,7 +44,7 @@ Il `MDP` riceve in input l'azione scelta e reagisce spostandosi in un altro stat
 - Step $\to -1$
 - Arrow $\to -10$
 
-### Markov Chains 
+### Markov Chains
 > Una ***Markov chain*** non è altro che un automa a stati finiti probabilistico senza label di transizioni e senza stati finali.
 
 Per ogni stato c'è una ***distribuzione di probabilità sulle transizioni in uscita***.
@@ -128,10 +128,33 @@ Ogni stringa $w$ può essere generata attraverso una quantità esponenziale di s
 > La ***probabilità di generazione totale*** di una stringa $w$ è:
 > $$P(w)=\sum_{Seq\in Seq(w)} P(Seq,w)$$
 
-Dove $Seq(w)$ è l'***insieme di sequenze di stati*** $Seq$ che possono generare $w$ tali che $|Seq|=N(w)$.
+Dove $Seq(w)$ (o $Seq(o_{1},o_{2},\dots,o_{i})$) è l'***insieme di sequenze di stati*** $Seq$ che possono generare $w$ (o la *sequenza di osservazioni* $o_{1},\dots,o_{i}$) tali che $|Seq|=N(w)$.
 - Come per le ***Markov Chains*** se fissiamo una lunghezza $k$, $P(w)$ è una *distribuzione di probabilità* su tutte le stringhe di lunghezza $k$.
 	- Per ottenere una distribuzione di probabilità dobbiamo evitare stringhe che sono uno il prefisso di un'altra.
 
+Per ogni sequenza $Seq\in Seq(o_{1},\dots,o_{i})$:
+- $P(Seq,o_{1},\dots,o_{i})$ è la probabilità di generazione delle sequenze di osservazioni attraverso la sequenza $Seq$.
+
+> Esempio: date le sequenze di stati e osservazioni `sunny -> sunny -> rainy -> rainy` e $true, false, true, true$ determinare la probabilità
+
+$$
+P(Categ_{1},o_{1})=P(Categ_{1})P(o_{1}\mid Categ_{1})\\
+P(Categ_{1:2},o_{1},o_{2})=P(Categ_{1:2})P(o_{1},o_{2}\mid Categ_{1:2})\\
+P(Categ_{1:3},o_{1},o_{2},o_{3})=P(Categ_{1:3})P(o_{1},o_{2},o_{3}\mid Categ_{1:3})\\
+P(Categ_{1:4},o_{1},o_{2},o_{3},o_{4})=P(Categ_{1:4})P(o_{1},o_{2},o_{3},o_{4}\mid Categ_{1:4})
+$$
+
+>[!hint] Forma Ricorsiva
+
+> Caso base:
+
+$$P(s_1,o_1)=P(s_1)\,P(o_1\mid s_1)$$
+
+> Passo ricorsivo, per $t\ge 2$:
+
+$$
+P(s_{1:t},o_{1:t}) = P(s_{1:t-1},o_{1:t-1})\;\underbrace{P(s_t\mid s_{t-1})}_{\text{transizione}}\;\underbrace{P(o_t\mid s_t)}_{\text{osservazione}}
+$$
 #### Terminating Hidden Markov model come Language Model
 > Si possono usare le `THMM` come [[Language Models|Language model]].
 
