@@ -42,7 +42,7 @@
 	{trigger: "@y", replacement: "\\psi", options: "mA"},
 	{trigger: "@Y", replacement: "\\Psi", options: "mA"},
 	{trigger: "pi", replacement: "\\pi", options: "mA"},
-	{trigger: "fora", replacement: "\\forall", options: "mA"},
+	{trigger: "fora", replacement: "\\forall $0", options: "mA"},
 	{trigger: "smino", replacement: "\\setminus\\{0\\}", options: "mA"},	
 	{trigger: "@P", replacement: "\\Phi", options: "mA"},
    	{trigger: "@p", replacement: "\\phi", options: "mA"},
@@ -228,5 +228,15 @@
 	{trigger: "for", replacement: "\\For{\$ $0\ $}\n $1 \n \\EndFor", options: "c"},
 	{trigger: "state", replacement: "\\State \$ $0 \$", options:"c"},
 	{trigger: "return", replacement: "\\Return \$ $0 \$", options:"c"},
-	{trigger: "call", replacement: "\\Call{ $0 }{\$ $1 \$}", options:"c"}
+	{trigger: "call", replacement: "\\Call{ $0 }{\$ $1 \$}", options:"c"},
+
+	// logic
+	{trigger: "lor", replacement: "\\lor $0", options: "mA"},
+	{trigger: "lan", replacement: "\\land $0", options: "mA"},
+	{trigger: "not", replacement: "\\neg $0", options: "mA"},
+	{trigger: "leq", replacement: "\\vDash $0", options: "mA"},
+	{trigger: "tr", replacement: "\\top $0", options: "mA"},
+	{trigger: "fs", replacement: "\\bot $0", options: "mA"},
+	{trigger: "eq", replacement: "\\equiv $0", options: "mA"},
+	{trigger: "ded", replacement: "\\vdash $0", options: "mA"},
 ]
