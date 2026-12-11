@@ -7,7 +7,7 @@ I costi per la manutenzione sono solitamente quelli più alti:
 Ci sono $4$ tipologie di manutenzione:
 
 > ***Correttiva***:
-- Rimedia ai malfunzionamenti provocati dai difetti derivati da errori di [[../Ciclo di Vita del Software/Analisi dei Requisiti|Analisi]], [[../Ciclo di Vita del Software/Progettazione]], [[Produzione]] e ***test***.
+- Rimedia ai malfunzionamenti provocati dai difetti derivati da errori di [[../Ciclo di Vita del Software/Analisi dei Requisiti|Analisi]], [[../Ciclo di Vita del Software/Progettazione|Progettazione]], [[Produzione]] e ***test***.
 - Ha costi altissimi ($40\%$)
 >[!summary] Risultati
 >Aumento dell'entropia e del degrado del programma.
