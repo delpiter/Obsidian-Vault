@@ -70,7 +70,6 @@ $$
 $$
 
 > Esempio: Aritmetica di Peano
-
 $$
 \begin{aligned}
 C&= \{z\}\\

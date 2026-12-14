@@ -33,6 +33,7 @@ Il "***test of safety***" verifica che il comportamento di una classe o sistema 
 > [!caution] [[../../Sistemi Operativi/Teoria/8 - Concorrenza#Proprietà dei Programmi Concorrenti|Liveness]]
 > La proprietà ***liveness*** richiede che una certa condizione sia prima o poi vera in ogni computazione.
 
+
 ### Metodi formali di verifica
 > [!abstract] Model checking
 > La verifica tramite ***model checking*** è fatta generando uno per uno *tutti gli stati del sistema* e controllando le proprietà per ciascuno stato.
@@ -70,7 +71,7 @@ In questo modello si vogliono specificare proposizioni che sono vere per ***tutt
 Una logica che permette di fare questo è il ***Linear Temporal Logic***
 ### Linear Temporal Logic
 > [!abstract] Definizione
-> La **logica temporale** è una logica formale ottenuta aggiungendo **operatori temporali** alla logica proposizionale o a quella dei predicati.
+> La **logica temporale** è una [[Logica di Base|logica formale]] ottenuta aggiungendo **operatori temporali** alla logica proposizionale o a quella dei predicati.
 
 #### Famiglie di logiche temporali
 
@@ -89,16 +90,18 @@ Una logica che permette di fare questo è il ***Linear Temporal Logic***
 
 > **Sinonimo:** $G\,p$ (*globally p*)
 
-L'operatore *always* si usa per specificare le proprietà di sicurezza *safety*, perché indica ciò che deve essere **sempre** vero.
+Usato per indicare proposizioni vere ora e in ***tutti i momenti futuri***.
+- L'operatore *always* si usa per specificare le proprietà di sicurezza *safety*, perché indica ciò che deve essere **sempre** vero.
 ### Eventually: $\Diamond$ (prima o poi)
 > [!abstract] Definizione
 > La formula $\Diamond p$ è vera in uno stato $s$ di un'esecuzione **se e solo se** $p$ è vera in **almeno uno** degli stati che seguono $s$.
 
 > **Sinonimo:** $F\,p$ (*finally p*)
 
-L'operatore *eventually* si usa per specificare le proprietà di *liveness*, perché indica qualcosa che **prima o poi** deve diventare vero.
+Usato per indicare le proposizioni vere ora o in un ***qualche momento futuro***:
+- L'operatore *eventually* si usa per specificare le proprietà di *liveness*, perché indica qualcosa che **prima o poi** deve diventare vero.
 
-#### Proprietà di base
+### Proprietà di base
 > [!caution] Riflessività
 
 - $\Box p \to p$

@@ -130,9 +130,3 @@ Questo significa che tutte le deduzioni che sono conseguenze logiche possono ess
 
 I sistemi deduttivi sono sintassi pura:
 - Se mi fido del sistema deduttivo, non devo neanche conoscere la ***logica degli operatori***.
-
-
-
-```query
-hilbert
-```

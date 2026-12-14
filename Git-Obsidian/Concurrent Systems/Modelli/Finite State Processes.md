@@ -114,11 +114,11 @@ $\text{BUFF}=(in[i:0..3]\to out[i]\to BUFF)$
 È equivalente a scrivere:
 $$
 \begin{align}
-\text{BUFF}=(in[0]\to out[0]\to BUFF  \\
-\mid in[1]\to out[1]\to BUFF  \\
-\mid in[2]\to out[2]\to BUFF \\
-\mid in[3]\to out[3]\to BUFF)
-\end{align}
+\text{BUFF}=(&in[0]\to out[0]\to BUFF  \\
+&\mid in[1]\to out[1]\to BUFF  \\
+&\mid in[2]\to out[2]\to BUFF \\
+&\mid in[3]\to out[3]\to BUFF)
+&\end{align}
 $$
 #### Variabili
 > [!caution] Range
@@ -216,6 +216,9 @@ L'indipendenza è molto importante per la ***portabilità*** dei programmi conco
 
 #### Interaction
 > L'interazione tra processi è modellata attraverso *azioni condivise tra i processi*.
+
+> [!tldr] Idea
+> Su etichette comuni è prevista una sincronizzazione, una ***esecuzione simultanea di una azione*** da parte di più `LTS`.
 
 Gli esempi precedenti sono tutte *composizioni di processi* con ***alfabeti distinti***.
 - Se una composizione ha delle azioni in comune queste azioni si dicono condivise (*shared*).
@@ -345,7 +348,7 @@ In `FSP` questo può essere fatto attraverso l'uso dell'***hiding operator*** : 
 
 Le **azioni silenziose** sono rappresentate dal simbolo $\tau$.
 
-Operatore duale ( #todo ricerca operativa), ***interface operator*** $@ \{ a_{1} \dots a_{x} \}$
+Operatore duale ***interface operator*** $@ \{ a_{1} \dots a_{x} \}$
 - Quando applicato al processo $P$ *nasconde* tutte le azioni nel'alfabeto $P$ *non **indicate*** nell'insieme.
 
 #### Minimizzazione

@@ -6,6 +6,7 @@
 	{trigger: "cd", replacement: "```$0\n$1\n```", options: "tAw"},
 	{trigger: "cs", replacement: "`$0`", options: "tA"},
 	{trigger: "ics", replacement: "`{$0 icon} $1`", options: "tA"},
+	{trigger: "query", replacement: "```query\n$1\n```", options: "tA"},
 
 	// Greek letters
 	{trigger: "@n", replacement: "\\eta", options: "mA"},
@@ -21,6 +22,7 @@
 	{trigger: "@D", replacement: "\\Delta", options: "mA"},
 	{trigger: "@e", replacement: "\\epsilon", options: "mA"},
 	{trigger: ":e", replacement: "\\varepsilon", options: "mA"},
+	{trigger: ":p", replacement: "\\varphi", options: "mA"},
 	{trigger: ":E", replacement: "\\varepsilon", options: "mA"},
 	{trigger: "@z", replacement: "\\zeta", options: "mA"},
 	{trigger: "@Z", replacement: "\\zeta", options: "mA"},
@@ -220,6 +222,7 @@
 	{trigger: "(", replacement: "($0)$1", options: "mA"},
 	{trigger: "{", replacement: "{$0}$1", options: "mA"},
 	{trigger: "[", replacement: "[$0]$1", options: "mA"},
+	{trigger: "d[", replacement: "[\\![ $0 ]\\!]$1", options: "mA"},
 
 	{trigger: "procedure", replacement: "\\Procedure{$0}{\$ $1\ $}\n$2\n \\EndProcedure", options: "c"},
 	{trigger: "if", replacement: "\\If{\$ $0 \ $}\n $1 \n \\EndIf", options: "c"},
@@ -239,4 +242,8 @@
 	{trigger: "fs", replacement: "\\bot $0", options: "mA"},
 	{trigger: "eq", replacement: "\\equiv $0", options: "mA"},
 	{trigger: "ded", replacement: "\\vdash $0", options: "mA"},
+	{trigger: "nex", replacement: "\\circ $0", options: "mA"},
+	{trigger: "alw", replacement: "\\square $0", options: "mA"},
+	{trigger: "eve", replacement: "\\Diamond $0", options: "mA"},
+	{trigger: "unt", replacement: "\\; \\mathcal{U} \\;$0", options: "mA"},
 ]

@@ -3,7 +3,7 @@
 >[!tl;dr] Definizione
 > Le ***petri nets*** sono un modello formale *astratto* per descrivere il flusso dell'informazione.
 
-Non modella secondo l'*interleaving*
+Non modella secondo l'*interleaving*.
 
 > [!warning] Non determinismo
 > Le ***reti di petri*** modellano comportamenti non deterministici.
@@ -11,17 +11,21 @@ Non modella secondo l'*interleaving*
 
 Una `PN` è vista come una sequenza di eventi discreti il cui ordine di esecuzione è uno dei possibili permessi dalla struttura.
 
+Le Petri nets sono un approccio ***grafico*** alla rappresentazione dei *sistemi concorrenti*.
 ### Il grafo
 >[!info]
 >Il [[../../Algoritmi e Strutture Dati/Strutture Dati/Grafi/I Grafi|grafo]] di una ***rete di petri*** è composto da $2$ tipi di *nodi*:
->- I ***places***, rappresentati dai *cerchi*.
+>- I ***places*** (piazze), rappresentati dai *cerchi*.
 >- Le ***transitions*** rappresentati da *barre*.
 
 I *places* possono essere connessi **solo** con le *transition* e ***viceversa***.
 
 Il grafo di una ***rete di petri*** modella le ***proprietà statiche*** di un sistema.
-
 ![[attachements/PetriNets.png]]
+
+Le transizioni modificano gli stati attivi:
+- Consumano un ***multi-insieme*** di stati attivi
+- Generano un ***nuovo multi-insieme*** di stati attivi.
 #### Token e Marking
 > In aggiunta alle *proprietà statiche* rappresentate dal grafo, una *rete di Petri* ha delle proprietà dinamiche che sono il risultato dall'esecuzione.
 

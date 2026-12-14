@@ -68,13 +68,12 @@ I problemi derivano dal fatto che ***non*** è possibile *predire* gli istanti t
 >[!info] Definizione
 >Una *proprietà di un programma* concorrente è un attributo che rimane vero per ogni possibile esecuzione
 
->Ne esistono due tipi:
+>Ne esistono tre tipi:
 
 >[!example] Safety
 >"*Nothing Bad Happens*"
 >Indica che se il programma avanza, sta andando nella direzione "*voluta*"
->>[!note] I meccanismi di sincronizzazione servono a ***garantire*** questa proprietà
-
+>>[!quote] I meccanismi di sincronizzazione servono a ***garantire*** questa proprietà
 
 Nei programmi sequenziali:
 - Esprime la correttezza dello *stato finale*
@@ -82,10 +81,15 @@ Nei programmi sequenziali:
 >[!done] Liveness
 >"*Something Good eventually Happens*"
 >Il programma avanza, senza fermarsi
->>[!note] I meccanismi di sincronizzazione utilizzati ***non devono prevenire*** l'avanzamento del programma
+>>[!quote] I meccanismi di sincronizzazione utilizzati ***non devono prevenire*** l'avanzamento del programma
 
 Nei programmi sequenziali:
 - La *terminazione* del programma
+
+> [!summary] Fairness
+> "*Everyone eventually Gets a turn*"
+> Nessun processo viene **ignorato indefinitamente** a vantaggio di altri: se un processo è sempre pronto a eseguire, prima o poi verrà schedulato
+>> [!quote] I meccanismi di sincronizzazione e lo scheduler devono ***evitare*** situazioni di *starvation*
 #### Race Condition
 >[!info] Definizione
 >Si dice che un sistema di processi multipli presenta una ***race condition*** qualora il risultato finale dell'esecuzione *dipenda* dalla temporizzazione con cui vengono eseguiti i processi
