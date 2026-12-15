@@ -52,7 +52,9 @@ void Writer(){
 > In questo modo serializziamo l'accesso anche ai lettori.
 
 #### Soluzione con multipli lettori concorrenti
-> Usiamo in questa soluzione diversi semafori per gli scrittori.
+>[!caution] Semafori
+
+Usiamo in questa soluzione diversi semafori per gli scrittori.
 
 ```c++
 Semaphore rw = new Semaphore(1);
@@ -90,6 +92,47 @@ void Writer(){
 
 > [!done] In breve
 > In questa soluzione permettiamo ad un lettore di entrare in lettura se la ***risorsa è libera*** o ***occupata da altri lettori***.
+
+
+> [!Monitor] 
+
+Se modelliamo il monitor come un ***semaforo*** per l'accesso al database, a causa del vincolo dei monitor (solo un processo alla volta all'interno), il problema non viene risolto in maniera efficace:
+- i lettori potranno eseguire solamente in sequenza tra di loro.
+> [!fail] Non possiamo usare il monitor come mutex per la risorsa
+
+Dobbiamo modellare il monitor in una maniera diversa
+- Modelliamo il rilascio e l'acquisizione del lock, l'accesso al database avverrà tramite questo lock.
+```c++
+public MonitorRWLock {
+	int nr, nw = 0;
+	cond okToRead,okToWrite;
+	
+	public void request_read() {
+		while (nw > 0)
+			waitC(okToRead);
+		nr := nr + 1;
+	}
+	
+	public void release_read() {
+		nr := nr - 1;
+		if (nr = 0)
+			signalC(okToWrite);
+	}
+	
+	public void request_write() {
+		while (nr > 0 or nw > 0)
+			waitC(okToWrite);
+		nw := nw + 1;
+	}
+	
+	public void release_write() {
+		nw := nw - 1;
+		signalC(okToWrite);
+		signalAllC(okToRead);
+	}
+}
+```
+
 #### Priorità
 >[!info] Priorità ai Lettori
 >Se un *lettore* vuole accedere al database, lo potrà fare a patto che uno scrittore ***non*** l'abbia occupato
