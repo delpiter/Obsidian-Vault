@@ -26,7 +26,7 @@ Il numero di unità di esecuzione potrebbe essere molto inferiore rispetto al nu
 
 Una dipendenza si denota con una semplice freccia tra i due;
 ```mermaid
-flowchart
+flowchart LR
    A((S1)) --> B((S2))
 ```
 - `S2` *dipende* da `S1`.
@@ -210,7 +210,7 @@ for (slice=0; slice < n + m - 1; slice++) {
 >[!fail] Eliminazione delle Dipendenze
 >Alcune dipendenze si possono "*eliminare*" attraverso:
 >- Applicando delle ***trasformazioni*** al codice (*Reordering*, *Aligning*).
->- Utilizzando i [[Parallel Programming Patterns/Parallel Programming Patterns]].
+>- Utilizzando i [[Parallel Programming Patterns]].
 >- Scorrendo le iterazioni "*diagonalmente*".
 
 In alcuni casi le dipendenze ***non possono essere rimosse***.
