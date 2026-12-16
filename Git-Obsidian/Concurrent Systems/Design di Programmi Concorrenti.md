@@ -223,7 +223,6 @@ Si registra nell'*event service* per essere notificato di una occorrenza di even
 ## Tasks e Programmazione Asincrona
 ---
 > L'esecuzione di un task avviene in maniera asincrona, rispettando il flusso di controllo che ha creato e inviato il task.
-
 ### Framework Task Oriented
 > [!cite] Concetto di Task
 > Un ***task*** è una astrazione discreta di una ***unità indipendente di lavoro***.
@@ -237,7 +236,6 @@ Si registra nell'*event service* per essere notificato di una occorrenza di even
 Nei *framework task-oriented* ci sono due ruoli distinti:
 - Chi **sottomette** il task (prende il ruolo di ***master***).
 - Chi **esegue** il task (prende il ruolo di ***worker thread***).
-
 
 > [!tldr] Idea Chiave
 > Il **task** è eseguito in maniera *asincrona* con il rispetto al flusso di controllo del master.
@@ -260,8 +258,6 @@ L'oggetto fornisce operazioni per:
 - ***Cancellare*** il task in esecuzione, quando possibile.
 - ***Catturare*** errori/eccezioni correlate all'esecuzione del task.
 
-
 > [!important] Nota Bene
-> Con il meccanismo dei ***future***, si ha la programmazione asincrona ma si permette comunque un ***comportamento bloccante***.
+> Con il meccanismo dei ***future***, si ha la [[Programmazione Asincrona/Programmazione Asincrona|Programmazione Asincrona]] ma si permette comunque un ***comportamento bloccante***.
 > Nella programmazione event-driven un comportamento bloccante *non è più possibile*.
-
