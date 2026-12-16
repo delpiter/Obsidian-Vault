@@ -31,6 +31,7 @@ Progettati come ***monitor***.
 
 Una ***componente ibrida*** può essere progettata come un *insieme di altre componenti passive e attive*.
 
+Lo spazio dove gli active components "vivono" si chiama ***enviroment***.
 ### Step 1: Analisi del Problema
 > [!hint] Analisi
 > Analisi del problema per identificare i ***possibili utilizzi della concorrenza***.
@@ -152,12 +153,115 @@ Nonostante questo i tre approcci rappresentano tre modi diversi di pensare al pr
 #### Architetture Concorrenti
 > Alcune architetture specifiche possono aiutare ad accorciare lo spazio tra classi concettuali e le implementazioni
 
+Ci sono diverse architetture, tra cui:
+- Master worker
+- Filter Pipeline
+- Shared space / Blackboard
+- Announcer-Listeners
 ##### Master-Worker
 > [!cite] Info
 > L'architettura è composta da un ***agente master*** e un insieme dinamico di ***agenti worker*** che interagiscono attraverso un mediano come un *bag of task*.
 
+###### ***Componenti Passivi***
+> [!help] Bag of Tasks
+
+Contenitore delle task da eseguire.
+- Tipicamente implementato come un ***bounded buffer***.
 ###### ***Componenti attivi***
-> [!help] Master Agent
+> [!hint] Master Agent
 
 Ha il compito di decomporre il task globale in più subtasks.
 - Assegna poi, i subtask inserendo la loro descrizione nella "***sacca***".
+- Colleziona i risultati dei task.
+
+> [!abstract] Worker Agent
+
+Prende un task dalla "*sacca*", esegue il task e comunica il risultato.
+
+###### Fork-Join
+> Si applica l'architettura master-worker in ***maniera ricorsiva***.
+
+Un worker diventa master, producendo ulteriori task e collezionando risultati.
+- Metodo efficacie per implementare una strategia di ***divide et impera*** concorrente.
+
+Realizzabile attraverso l'utilizzo di una ***bag of task***.
+
+##### Filter Pipeline
+> [!cite] Info
+> L'architettura è composta da una ***catena lineare di agenti*** che interagiscono attraverso un canale, un bounded buffer.
+
+###### ***Componenti attivi***
+> [!abstract] Generator Agent
+
+L'***agente che inizia la catena***, generando i dati che verranno processati dalla pipeline.
+
+> [!summary] Filter Agent
+
+***Agente intermedio della catena***, consuma una informazione in input e produce informazione da inserire in un'altra pipeline.
+
+> [!help] Sink Agent
+
+***Agente che termina la catena***, colleziona il risultato.
+
+##### Announcer Listener
+> [!cite] Info
+> L'architettura è composta da un ***agente annunciatore*** e un insieme dinamico di ***agenti ascoltatori***, che interagiscono attraverso un *event-service*.
+
+###### ***Componenti Passivi***
+> [!help] Event-Service Resource
+
+Disaccoppia l'interazione tra announcer e listener.
+- Collezione e distribuisce eventi.
+###### ***Componenti attivi***
+> [!hint] Announcer Agent
+
+Annuncia l'occorrenza di eventi nell'*event service*.
+
+> [!abstract] Listener Agent
+
+Si registra nell'*event service* per essere notificato di una occorrenza di eventi che lo interessano.
+## Tasks e Programmazione Asincrona
+---
+> L'esecuzione di un task avviene in maniera asincrona, rispettando il flusso di controllo che ha creato e inviato il task.
+
+### Framework Task Oriented
+> [!cite] Concetto di Task
+> Un ***task*** è una astrazione discreta di una ***unità indipendente di lavoro***.
+
+È un concetto separato rispetto a quello di un *thread*.
+- Un *task* è eseguito da un qualche thread o processo nel sistema.
+- Un *task* è ad un livello di astrazione più alto rispetto ad un thread.
+	- ***Concorrenza logica*** - ***Concorrenza fisica***
+	- In java il concetto di task si rappresenta con un `virtual thread`.
+
+Nei *framework task-oriented* ci sono due ruoli distinti:
+- Chi **sottomette** il task (prende il ruolo di ***master***).
+- Chi **esegue** il task (prende il ruolo di ***worker thread***).
+
+
+> [!tldr] Idea Chiave
+> Il **task** è eseguito in maniera *asincrona* con il rispetto al flusso di controllo del master.
+> La ***sottomissione del task*** non blocca l'esecuzione del master, in attesa che finisca.
+
+> [!question] Come fa il master a recuperare i risultati di una serie di task?
+
+Ci sono diverse possibilità tra cui:
+- Attraverso una ***bag of results***
+- Attraverso un ***monitor aggregatore*** progettato specificatamente.
+- Attraverso il ***meccanismo del future***.
+
+### Future
+> [!cite] Info
+> Emettendo una ***computazione asincrona*** (task), un oggetto che rappresenta il *risultato futuro* o lo stato stesso della computazione viene immediatamente ritornato.
+
+L'oggetto fornisce operazioni per:
+- ***Controllare*** lo stato del task (*poll*)
+- ***Bloccare*** quando il risultato del task è necessario.
+- ***Cancellare*** il task in esecuzione, quando possibile.
+- ***Catturare*** errori/eccezioni correlate all'esecuzione del task.
+
+
+> [!important] Nota Bene
+> Con il meccanismo dei ***future***, si ha la programmazione asincrona ma si permette comunque un ***comportamento bloccante***.
+> Nella programmazione event-driven un comportamento bloccante *non è più possibile*.
+
