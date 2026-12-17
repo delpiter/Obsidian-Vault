@@ -1,6 +1,6 @@
 ## Asynchronous Programming
 ---
-> La programmazione asincrona è il principale stile di programmazione per sistemi reattivi.
+> La programmazione asincrona è il principale stile di programmazione per [[Reactive Programming|sistemi reattivi]].
 
 > [!cite] Reactive Systems
 > Un ***reactive system*** è un sistema che esegue *reagendo a stimoli dall'ambiente*.
@@ -14,7 +14,7 @@ Più genericamente la programmazione asincrona si concentra sull'esecuzione e ge
 >[!info]
 > Un ***programma event driven*** è fatto di routines (***event handlers***) che vengono chiamate (*triggered*) quando accade un evento.
 
-Un evento può essere un qualsiasi tipo di cambio di stato o input dall'enviroment.
+Un evento può essere un qualsiasi tipo di cambio di stato o input dall'[[../Design di Programmi Concorrenti#Componenti Attivi e Passivi|enviroment]].
 - In ogni caso un evento è ***asincrono***.
 
 > ***Esempi di Evento***
@@ -175,7 +175,7 @@ getUser(id, function (err, user) {
 });
 ```
 
-##### Promise
+#### Promise
 > La ***callback hell*** può essere parzialmente risolta adottando il meccanismo delle ***promise***.
 
 > [!cite] Promise
@@ -235,7 +235,7 @@ let myTotalProm2 = Promise.race([myProm1,myProm2]).then((value)->{
 // called when a promise is resolved or rejected})
 ```
 
-###### Promise: Il problema
+##### Promise: Il problema
 > Non è possibile passare parametri a funzioni usate in un `.then`
 - Una volta costruita eseguono immediatamente il lavoro.
 ```js
@@ -276,7 +276,7 @@ for (let i = 0; i < 3; i++){
 ```
 
 > Le promise ***non possono essere cancellate***
-###### Promise vs Future
+##### Promise vs Future
 > I due concetti sono ***strettamente imparentati***
 
 Entrambi rappresentano **un valore che sarà disponibile in futuro**. 
