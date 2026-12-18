@@ -121,3 +121,54 @@ process Philo[i]{ /* i = 1, 2, 3, 4 */
 	}
 }
 ```
+
+### Message Passing
+> Soluzione ***centralizzata*** tramite il [[../Programmazione Asincrona/Message Passing Model|Message Passing Model]]
+
+Si usa un processo "***cameriere*** " che agisce come l'allocatore delle risorse.
+- Responsabile del [[../Concorrenza nei sistemi#Deadlock|deadlock]] avoidance e [[../../Sistemi Operativi/Teoria/8 - Concorrenza#Proprietà dei Programmi Concorrenti|fairness]].
+
+> Soluzione ***distribuita***
+
+Si introduce un cameriere che *gestisce ogni forchetta*.
+- Un allocatore di risorse per ogni *forchetta*
+
+Per evitare il deadlock si adotta un protocollo di coordinazione tra i filosofi e i camerieri.
+- ***Strategia della gerarchia delle risorse***
+
+```go
+chan getFork[0..N-1];
+chan getForkReply[0..N-1];
+chan releaseFork[0..N-1];
+chan releaseForkReply[0..N-1];
+
+process Waiter[i:0..N-1] {
+	for {
+		receive getFork[i]();
+		send getForkReply[i]();
+		receive releaseFork[i]();
+		send releaseForkReply[i]();
+	}
+}
+
+process Philosopher[i:0..N-1] {
+	int first = i; second = (i+1)%N;
+	if (second < first){
+		first = second;
+		second = i;
+	}
+	for {
+		think();
+		send getFork[first]()
+		receive getForkReply[first]()
+		send getFork[second]()
+		receive getForkReply[second]()
+		eat();
+		send releaseFork[first]()
+		receive releaseForkReply[first]()
+		send releaseFork[second]()
+		receive releaseForkReply[second]()
+	}
+}
+
+```
